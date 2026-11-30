@@ -1,0 +1,406 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nicola 英文課複習本</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a colour-coded study binder. Each Season has its own tab colour; a topic opens as one coloured header plus tabbed panes, so only one kind of material is on screen at a time. */
+:root{
+  --paper:#f4f2fa; --sheet:#ffffff; --ink:#1d1b2b; --muted:#6a6780; --line:#e3e0ee; --soft:#f7f6fb;
+  --accent:#4b3fd6; --mark:#ffe58a; --markink:#3a2d00; --onimg:#ffffff; --scrim:rgb(0 0 0 / .82);
+  --tl:93%; --ts:78%; --dl:36%; --ds:55%; --ml:86%;
+  --display:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#13121c; --sheet:#1c1b28; --ink:#ecebf5; --muted:#a3a0b8; --line:#2e2c40; --soft:#232232;
+  --accent:#a99dff; --mark:#e9c94a; --markink:#1b1600;
+  --tl:22%; --ts:30%; --dl:76%; --ds:70%; --ml:30%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13121c; --sheet:#1c1b28; --ink:#ecebf5; --muted:#a3a0b8; --line:#2e2c40; --soft:#232232;
+  --accent:#a99dff; --mark:#e9c94a; --markink:#1b1600;
+  --tl:22%; --ts:30%; --dl:76%; --ds:70%; --ml:30%; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.75 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font-family:inherit}
+.sc{--tint:hsl(var(--h) var(--ts) var(--tl));--mid:hsl(var(--h) var(--ts) var(--ml));--deep:hsl(var(--h) var(--ds) var(--dl))}
+.s1{--h:10}.s2{--h:34}.s3{--h:140}.s4{--h:182}.s5{--h:212}.s6{--h:252}.s7{--h:296}.s8{--h:338}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.brand{font:800 21px/1.1 var(--display);letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-flex;gap:3px}
+.brand i b{width:7px;height:20px;border-radius:2px;background:var(--deep)}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--soft);padding:3px;border-radius:999px}
+.tab{font:500 14px var(--body);border:0;background:transparent;color:var(--muted);padding:6px 16px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);max-height:calc(100vh - 90px);overflow:auto;padding:2px 4px 2px 2px}
+@media (max-width:820px){aside{position:static;max-height:none}}
+.search{width:100%;font:14px var(--body);padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);color:var(--ink)}
+.stabs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:12px}
+.stab{all:unset;cursor:pointer;text-align:center;font:700 13px var(--display);padding:7px 0;border-radius:8px;background:var(--tint);color:var(--deep)}
+.stab:hover{background:var(--mid)}
+.stab[aria-selected="true"]{background:var(--deep);color:var(--sheet)}
+.stab:focus-visible{outline:2px solid var(--accent)}
+.shead{margin:14px 0 6px;padding:10px 12px;border-radius:12px;background:var(--tint)}
+.shead b{display:block;font:700 15px var(--display);color:var(--deep)}
+.shead span{font:12px var(--mono);color:var(--muted)}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.tlist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.4}
+.tlist button:hover{background:var(--sheet)}
+.tlist button[aria-current="true"]{background:var(--sheet);box-shadow:inset 3px 0 0 var(--deep);font-weight:700}
+.tlist .zh{color:var(--muted);font-size:12px;white-space:nowrap}
+.ovbtn{all:unset;cursor:pointer;display:block;margin-top:8px;font-size:14px;padding:6px 10px;border-radius:8px;color:var(--muted)}
+.ovbtn[aria-current="true"]{color:var(--ink);font-weight:700;background:var(--sheet)}
+.shint{font-size:12px;color:var(--muted);margin:10px 2px 0}
+
+.hero{border-radius:18px;background:var(--tint);padding:24px clamp(18px,4vw,34px) 18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:var(--mid);opacity:.7}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font:500 12px var(--mono);color:var(--deep);letter-spacing:.08em;text-transform:uppercase}
+h1.t{font:800 clamp(30px,4.6vw,48px)/1.05 var(--display);letter-spacing:-.025em;margin:6px 0 2px;text-wrap:balance}
+.zhname{font:500 17px var(--body);color:var(--deep);margin:0 0 12px}
+.dates{display:flex;flex-wrap:wrap;gap:6px}
+.date{font:500 12px var(--mono);background:var(--sheet);color:var(--ink);padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 14px}
+.ptab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--sheet);border:1px solid var(--line);font-size:14px}
+.ptab i{width:10px;height:10px;border-radius:3px;background:hsl(var(--k) var(--ds) var(--dl));flex:none}
+.ptab em{font:500 11px var(--mono);font-style:normal;color:var(--muted)}
+.ptab:hover{border-color:hsl(var(--k) var(--ds) var(--dl))}
+.ptab[aria-selected="true"]{background:hsl(var(--k) var(--ts) var(--tl));border-color:hsl(var(--k) var(--ds) var(--dl));font-weight:700}
+.ptab:focus-visible{outline:2px solid var(--accent)}
+.pane{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:22px clamp(14px,3.5vw,30px);min-width:0}
+.ptab{--k:220}
+.k-voc{--k:45}.k-les{--k:212}.k-wri{--k:150}.k-mat{--k:352}.k-img{--k:275}.k-hep{--k:190}.k-rec{--k:25}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px}
+.phead h2{font:700 20px/1.3 var(--display);margin:0}
+.phead small{font:12px var(--mono);color:var(--muted)}
+.empty{color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.file{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.4;min-width:0;word-break:break-word;background:hsl(352 var(--ts) var(--tl))}
+.file:hover{outline:2px solid hsl(352 var(--ds) var(--dl))}
+.file b{font:500 10px var(--mono);color:var(--sheet);background:hsl(352 var(--ds) var(--dl));padding:4px 6px;border-radius:4px;flex:none}
+
+details.item{border-radius:12px;margin-bottom:8px;background:var(--soft)}
+details.item>summary{cursor:pointer;padding:11px 14px;font-weight:500;list-style:none;display:flex;gap:12px;align-items:baseline}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);flex:none;align-self:center;transition:transform .15s}
+details.item[open]>summary::before{transform:rotate(45deg)}
+details.item[open]{background:var(--sheet);box-shadow:0 0 0 1px var(--line)}
+details.item>summary .meta{margin-left:auto;font:400 12px var(--mono);color:var(--muted);white-space:nowrap}
+.kind{font:500 10px var(--mono);color:var(--muted);text-transform:uppercase;flex:none}
+.cards{columns:2 300px;column-gap:10px}
+.cards details.item{break-inside:avoid}
+.md{padding:2px 18px 16px 33px;min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){.md{padding-left:16px}}
+.md p,.md li{max-width:68ch}
+.md h1,.md h2,.md h3,.md h4{font-family:var(--display);line-height:1.3;margin:1.2em 0 .4em;color:var(--accent)}
+.md h1{font-size:19px}.md h2{font-size:17px}.md h3,.md h4{font-size:15.5px}
+.md strong{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--mark) 75%,transparent) 60%)}
+.md blockquote{margin:.6em 0;padding:.3em 14px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.md table{border-collapse:collapse;display:block;overflow-x:auto}
+.md td,.md th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.md img{max-width:100%}
+.md pre{overflow-x:auto;background:var(--soft);padding:8px;border-radius:6px;white-space:pre-wrap}
+
+.vstat{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.vstat div{padding:8px 14px;border-radius:12px;background:hsl(45 var(--ts) var(--tl));font-size:13px;color:var(--muted)}
+.vstat strong{font:800 22px var(--display);color:var(--ink);margin-right:4px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 6px}
+.wr{padding:10px 12px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;gap:2px;min-width:0}
+.wr.used{background:hsl(45 var(--ts) var(--tl));box-shadow:inset 0 0 0 1.5px hsl(45 var(--ds) var(--dl))}
+.ww{font:700 16px/1.3 var(--display);overflow-wrap:anywhere}
+.wg{font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.wt{font:11px var(--mono);color:var(--muted);margin-top:auto;padding-top:4px}
+.wr.used .wt{color:hsl(45 var(--ds) var(--dl))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin:10px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.legend i.u{background:hsl(45 var(--ts) var(--tl));box-shadow:inset 0 0 0 1.5px hsl(45 var(--ds) var(--dl))}
+h3.mini{font:700 17px var(--display);margin:28px 0 10px}
+.uses{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+.uses li{padding:12px 16px;border-radius:12px;background:var(--soft)}
+.uses .w{font:700 15px var(--display);color:hsl(45 var(--ds) var(--dl))}
+.uses .g{font-size:12.5px;color:var(--muted)}
+.uses .s{margin:6px 0 0;max-width:72ch;font-size:15px}
+.uses .s mark{background:var(--mark);color:var(--markink);padding:0 3px;border-radius:3px}
+.uses .src{font:11px var(--mono);color:var(--muted)}
+.part{font:10px var(--mono);background:var(--line);padding:1px 6px;border-radius:4px;margin-right:4px;vertical-align:2px}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.gal button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;background:var(--soft)}
+.gal button:focus-visible{outline:2px solid var(--accent)}
+.gal img{display:block;width:100%;height:160px;object-fit:cover;object-position:top}
+.gal span{display:block;font:11px var(--mono);color:var(--muted);padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:var(--scrim)}
+dialog.lb img{display:block;max-width:96vw;max-height:88vh;border-radius:8px}
+dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:center}
+.rec{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rec li{font:12.5px var(--mono);padding:4px 10px;border-radius:999px;background:hsl(25 var(--ts) var(--tl))}
+
+.ovhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats div{font-size:12px;color:var(--muted);background:var(--sheet);padding:6px 12px;border-radius:10px}
+.stats strong{font:800 20px var(--display);color:var(--ink);margin-right:4px}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.ov{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:16px 16px 14px;background:var(--sheet);box-shadow:inset 0 4px 0 var(--deep)}
+.ov:hover{background:var(--tint)}
+.ov:focus-visible{outline:2px solid var(--accent)}
+.ov .n{font:700 16px/1.3 var(--display)}
+.ov .z{color:var(--muted);font-size:13px}
+.ov .c{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ov .c span{font:11px var(--mono);padding:1px 7px;border-radius:999px;background:var(--tint);color:var(--deep)}
+.secttl{font:700 20px var(--display);margin:26px 0 0;color:var(--deep);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.secttl small{font:12px var(--mono);color:var(--muted)}
+
+.subtabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.subtab{all:unset;cursor:pointer;padding:14px 18px;border-radius:16px;background:var(--tint);min-width:0;flex:1 1 260px}
+.subtab .k{font:500 11px var(--mono);color:var(--deep);letter-spacing:.06em}
+.subtab .h{font:700 19px var(--display);display:block}
+.subtab[aria-selected="true"]{background:var(--deep);color:var(--sheet)}
+.subtab[aria-selected="true"] .k{color:var(--sheet)}
+.subtab:focus-visible{outline:2px solid var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.fact{background:var(--sheet);border-radius:12px;padding:8px 12px;font-size:14px}
+.fact .l{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.hl{background:var(--mark);color:var(--markink);padding:0 2px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="bar"><div class="bar-in">
+  <p class="brand"><i aria-hidden="true"><b class="sc s1"></b><b class="sc s3"></b><b class="sc s5"></b><b class="sc s8"></b></i>Nicola 英文課複習本</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-topics" aria-selected="true">主題複習</button>
+    <button class="tab" role="tab" id="tab-oral" aria-selected="false">口試專區</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="view-topics" class="grid">
+    <aside>
+      <input id="q" class="search" type="search" placeholder="搜尋主題、單字、筆記…" aria-label="搜尋">
+      <div id="stabs" class="stabs" role="tablist" aria-label="Season"></div>
+      <div id="index"></div>
+    </aside>
+    <article id="page"></article>
+  </div>
+  <div id="view-oral" hidden>
+    <div class="subtabs" role="tablist">
+      <button class="subtab sc s1" id="st-grad" aria-selected="true"><span class="k">2024.01 – 02 · 兒英所</span><span class="h">第一次口試：研究所</span></button>
+      <button class="subtab sc s5" id="st-edu" aria-selected="false"><span class="k">2025.07 – 08 · 國北雙語</span><span class="h">教育學程口試</span></button>
+    </div>
+    <article id="oral"></article>
+  </div>
+</main>
+<dialog class="lb" id="lb"><img alt=""><p></p></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md = s => { try { return marked.parse(s || '', {breaks:true}); } catch(e) { return '<pre>'+esc(s)+'</pre>'; } };
+const fmt = d => d ? d.replaceAll('-', '.') : '';
+const clean = s => String(s||'').replace(/\*\*/g,'');
+let query = '';
+let curSeason = String(Math.max(...D.topics.map(t=>t.season)));
+const paneState = {};
+
+function hilite(html){
+  if(!query) return html;
+  const re = new RegExp('('+query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+  return html.replace(/>([^<]+)</g, (m,t)=>'>'+t.replace(re,'<mark class="hl">$1</mark>')+'<');
+}
+function matches(t){
+  if(!query) return true;
+  const q = query.toLowerCase();
+  const hay = [t.title,t.zh, ...t.lessons.map(l=>l.md), ...t.cards.map(c=>c.t+' '+c.b), ...t.writings.map(w=>w.name+' '+(w.md||'')), ...(t.vocab?.words||[]).map(w=>w.w+' '+(w.g||''))].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+
+function renderIndex(cur, keep){
+  const by = {};
+  D.topics.forEach(t => (by[t.season] ||= []).push(t));
+  if(cur && !keep){ const t = D.topics.find(x=>x.key===cur); if(t) curSeason = String(t.season); }
+  $('#stabs').innerHTML = Object.keys(by).map(s => `<button class="stab sc s${s}" role="tab" data-s="${s}" aria-selected="${!query && s===curSeason}" title="${esc(D.seasons[s][0])} ${esc(D.seasons[s][1])}">S${s}</button>`).join('');
+  $('#stabs').querySelectorAll('.stab').forEach(b => b.onclick = () => {
+    curSeason = b.dataset.s; if(query){ query=''; $('#q').value=''; }
+    const h = location.hash.slice(1); h.startsWith('t-') ? renderIndex(h.slice(2), true) : renderOverview();
+  });
+  let h = `<button class="ovbtn" data-key="" aria-current="${!cur}">← 全部主題總覽</button>`;
+  const seasons = query ? Object.keys(by) : [curSeason];
+  let n = 0;
+  for (const s of seasons) {
+    const list = by[s].filter(matches);
+    if (!list.length) continue;
+    n += list.length;
+    const [name, range] = D.seasons[s];
+    h += `<div class="sc s${s}"><div class="shead"><b>${esc(name)}</b><span>${esc(range)} · ${list.length} 個主題</span></div><ul class="tlist">` +
+      list.map(t => `<li><button data-key="${t.key}" aria-current="${t.key===cur}"><span>${esc(t.title)}</span><span class="zh">${esc(t.zh)}</span></button></li>`).join('') + '</ul></div>';
+  }
+  if(query) h = `<p class="shint">「${esc(query)}」出現在 ${n} 個主題</p>` + h;
+  $('#index').innerHTML = h;
+  $('#index').querySelectorAll('[data-key]').forEach(b => b.onclick = () => { location.hash = b.dataset.key ? 't-'+b.dataset.key : 'all'; });
+}
+
+function fileList(arr){
+  return `<div class="files">` + arr.map(f => f.href
+    ? `<a class="file" href="${f.href}" target="_blank" rel="noopener"><b>PDF</b><span>${esc(f.name.replace(/\.pdf$/,''))}</span></a>`
+    : `<div class="file"><b>FILE</b><span>${esc(f.name)}</span></div>`).join('') + `</div>`;
+}
+function itemList(arr, opts={}){
+  return arr.map((x,i) => `<details class="item"${opts.open&&i===0?' open':''}><summary>${opts.kind&&x.k?`<span class="kind">${esc(x.k)}</span>`:''}<span>${esc(clean(x.title||x.t||x.name))}</span>${x.meta?`<span class="meta">${esc(x.meta)}</span>`:''}</summary><div class="md">${md(x.md ?? x.b)}${x.href?`<p><a href="${x.href}" target="_blank" rel="noopener">開啟 PDF 版本 ↗</a></p>`:''}</div></details>`).join('');
+}
+function vocabHtml(v){
+  const used = v.words.filter(w=>w.uses.length);
+  let h = `<div class="vstat"><div><strong>${v.words.length}</strong>個字詞</div><div><strong>${used.length}</strong>個有我的例句</div><div><strong>${v.cards.length}</strong>張單字卡</div></div>`;
+  if(v.words.length) h += `<div class="wl">${v.words.map(w=>`<div class="wr${w.uses.length?' used':''}"><span class="ww">${esc(w.w)}</span>${(w.g||'').length>1?`<span class="wg">${esc(w.g)}</span>`:''}<span class="wt">${w.src.startsWith('Nicola')?esc(w.src.replace('Nicola ','')+' 課堂'):'單字卡'}${w.uses.length?' · 有例句':''}</span></div>`).join('')}</div>
+    <div class="legend"><span><i class="u"></i>找得到我的例句</span><span><i></i>課堂或單字卡收錄</span></div>`;
+  if(used.length) h += `<h3 class="mini">我怎麼用這些字</h3><ul class="uses">${used.map(w=>`<li><div class="w">${esc(w.w)}</div>${(w.g||'').length>1?`<div class="g">${esc(w.g)}</div>`:''}${w.uses.map(u=>`<p class="s">${u.part?'<span class="part">相近</span>':''}${esc(u.s.slice(0,u.i))}<mark>${esc(u.s.slice(u.i,u.j))}</mark>${esc(u.s.slice(u.j))} <span class="src">· ${esc(clean(u.src))}</span></p>`).join('')}</li>`).join('')}</ul>`;
+  if(v.cards.length) h += `<h3 class="mini">原始單字卡</h3><div class="cards">${itemList(v.cards.map(c=>({t:c.t,b:c.b})))}</div>`;
+  return h;
+}
+function galHtml(imgs){
+  return `<div class="gal">${imgs.map(m=>`<button data-src="${m.src}" data-name="${esc(m.name)}"><img src="${m.src}" alt="${esc(m.name)}" loading="lazy" width="${m.w}" height="${m.h}"><span>${esc(m.name)}</span></button>`).join('')}</div>`;
+}
+function recHtml(arr){ return `<ul class="rec">${arr.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="note">檔案在你電腦的 Nicola 資料夾裡，依檔名就能找到。</p>`; }
+function bindGal(root){
+  root.querySelectorAll('.gal button').forEach(b => b.onclick = () => { const d=$('#lb'); d.querySelector('img').src=b.dataset.src; d.querySelector('p').textContent=b.dataset.name; d.showModal(); });
+}
+
+/* tabbed panes: list = [{id,k,label,count,sub,html}] — only one pane on screen */
+function panes(root, list, stateKey, dflt){
+  list = list.filter(p => p.count);
+  if(!list.length){ root.insertAdjacentHTML('beforeend','<div class="pane" style="margin-top:16px"><p class="empty">這個主題還沒有整理到資料。</p></div>'); return; }
+  let sel = paneState[stateKey] || dflt;
+  if(query){ const hit = list.find(p => hilite(p.html).includes('<mark class="hl">')); if(hit) sel = hit.id; }
+  if(!list.find(p=>p.id===sel)) sel = list[0].id;
+  const tabs = document.createElement('div'); tabs.className='ptabs'; tabs.setAttribute('role','tablist');
+  tabs.innerHTML = list.map(p=>`<button class="ptab k-${p.k||p.id}" role="tab" data-p="${p.id}" aria-selected="${p.id===sel}"><i></i>${esc(p.label)}<em>${p.count}</em></button>`).join('');
+  const box = document.createElement('div'); box.className='pane';
+  root.append(tabs, box);
+  const show = id => {
+    const p = list.find(x=>x.id===id); paneState[stateKey] = id;
+    tabs.querySelectorAll('.ptab').forEach(b=>b.setAttribute('aria-selected', b.dataset.p===id));
+    box.innerHTML = `<div class="phead"><h2>${esc(p.label)}</h2>${p.sub?`<small>${esc(p.sub)}</small>`:''}</div>` + hilite(p.html);
+    bindGal(box);
+    if(query) box.querySelectorAll('details').forEach(d=>{ if(d.querySelector('mark')) d.open = true; });
+  };
+  tabs.querySelectorAll('.ptab').forEach(b => b.onclick = () => show(b.dataset.p));
+  show(sel);
+}
+
+function renderTopic(key){
+  const t = D.topics.find(x => x.key === key);
+  if(!t) return renderOverview();
+  renderIndex(key);
+  const [sn] = D.seasons[t.season];
+  const v = t.vocab || {words:[],cards:[]};
+  const vt = new Set(v.cards.map(c=>c.t));
+  const lessons = t.lessons.map(l => ({title: fmt(l.date)+' 上課筆記', md:l.md}));
+  const cards = t.cards.filter(c => (c.b || c.k==='videoCard') && !vt.has(c.t)).map(c => ({t:c.t, b:c.b || '（影片卡）', k:c.k==='card'?'':c.k.replace('Card','').replace('Element','')}));
+  const writ = t.writings.map(w => ({name:w.name, md:w.md || '這份作業只有 PDF 版本，點下方連結開啟。', href:w.href}));
+  const page = $('#page');
+  page.innerHTML = `<header class="hero sc s${t.season}"><div class="eyebrow">${esc(sn)}</div><h1 class="t">${esc(t.title)}</h1><p class="zhname">${esc(t.zh)}</p>
+    <div class="dates">${t.dates.map(d=>`<span class="date">${fmt(d)}</span>`).join('') || '<span class="date">沒有日期紀錄</span>'}</div></header>`;
+  panes(page, [
+    {id:'voc', label:'單字本', count:v.words.length||v.cards.length, sub:'課堂收錄的字和我的 Heptabase 單字卡', html:vocabHtml(v)},
+    {id:'les', label:'上課筆記', count:lessons.length, sub:'Nicola 的 Google Doc「Kay」', html:itemList(lessons,{open:true})},
+    {id:'wri', label:'我的寫作', count:writ.length, html:itemList(writ,{open:writ.length===1})},
+    {id:'mat', label:'教材', count:t.materials.length, sub:'點開是 PDF', html:fileList(t.materials)},
+    {id:'img', label:'圖片', count:(t.images||[]).length, sub:'點圖片可以放大', html:galHtml(t.images||[])},
+    {id:'hep', label:'Heptabase 卡片', count:cards.length, sub:`Nicola season_${t.season}`, html:`<div class="cards">${itemList(cards,{kind:true})}</div>`},
+    {id:'rec', label:'錄音錄影', count:t.recs.length, html:recHtml(t.recs)},
+  ], 'topic', 'voc');
+}
+
+function renderOverview(){
+  renderIndex('');
+  const ts = D.topics.filter(matches);
+  const nL = D.topics.reduce((a,t)=>a+t.lessons.length,0), nV = D.topics.reduce((a,t)=>a+(t.vocab?.words.length||0),0), nW = D.topics.reduce((a,t)=>a+t.writings.length,0);
+  const seasons = [...new Set(ts.map(t=>String(t.season)))].filter(s=>query||s===curSeason);
+  let h = `<div class="ovhead"><div><div class="eyebrow" style="color:var(--muted)">2023.11 – 2026 · 與 Nicola 的課</div><h1 class="t">全部主題</h1></div>
+    <div class="stats"><div><strong>${D.topics.length}</strong>主題</div><div><strong>${nL}</strong>堂筆記</div><div><strong>${nV}</strong>個單字</div><div><strong>${nW}</strong>份寫作</div></div></div>`;
+  if(!seasons.length) h += `<p class="empty" style="margin-top:20px">沒有符合「${esc(query)}」的主題。</p>`;
+  for(const s of seasons){
+    const [name, range] = D.seasons[s];
+    const list = ts.filter(t=>String(t.season)===s);
+    h += `<div class="sc s${s}"><h2 class="secttl">${esc(name)}<small>${esc(range)}</small></h2><div class="ovgrid">` + list.map(t=>`<button class="ov" data-key="${t.key}"><span class="n">${esc(t.title)}</span><span class="z">${esc(t.zh)}</span><span class="c"><span>${t.dates[0]?fmt(t.dates[0]):'—'}</span>${t.vocab?.words.length?`<span>單字 ${t.vocab.words.length}</span>`:''}${t.writings.length?`<span>寫作 ${t.writings.length}</span>`:''}${(t.images||[]).length?`<span>圖 ${t.images.length}</span>`:''}</span></button>`).join('') + `</div></div>`;
+  }
+  if(!query) h += `<details class="item" style="margin-top:28px"><summary>Nicola 擬定的下一階段課程（18 個主題）</summary><div class="md">${md(D.curriculum)}</div></details>`;
+  $('#page').innerHTML = h;
+  $('#page').querySelectorAll('.ov').forEach(b => b.onclick = () => location.hash = 't-'+b.dataset.key);
+}
+
+function renderOral(which){
+  $('#st-grad').setAttribute('aria-selected', which==='grad');
+  $('#st-edu').setAttribute('aria-selected', which==='edu');
+  const root = $('#oral'); let list;
+  if(which === 'grad'){
+    const g = D.grad;
+    root.innerHTML = `<header class="hero sc s1"><div class="eyebrow">Oral exam 1 · 113 學年度 兒童英語教育研究所</div><h1 class="t">研究所口試準備</h1>
+    <div class="facts"><div class="fact"><div class="l">口試日期</div>2024.02.25</div><div class="fact"><div class="l">準備期間</div>2024.01.25 – 02.22 · ${g.lessons.length} 堂</div><div class="fact"><div class="l">考試結構</div>朗讀 2 分 · 會話 4 分 · 教學理念 6 分</div><div class="fact"><div class="l">答題方法</div>STAR</div></div></header>`;
+    list = [
+      {id:'bank', k:'voc', label:'題庫與重點', count:g.extra.length, sub:'Heptabase', html:itemList(g.extra.map(x=>({t:x.t,b:x.b})),{open:true})},
+      {id:'wri', label:'我的回答稿', count:g.writings.length, html:itemList(g.writings.map(w=>({name:w.name,md:w.md,href:w.href})))},
+      {id:'les', label:'上課筆記', count:g.lessons.length, sub:'Google Doc「Kay」· Interview', html:itemList(g.lessons.map(l=>({title:fmt(l.date)+' Interview',md:l.md})))},
+      {id:'hep', label:'回答卡片', count:g.cards.length, sub:'season_1 · Interview', html:itemList(g.cards.map(c=>({t:c.t,b:c.b})))},
+      {id:'rec', label:'錄音錄影', count:g.recs.length, html:recHtml(g.recs)}];
+  } else {
+    const e = D.edu;
+    root.innerHTML = `<header class="hero sc s5"><div class="eyebrow">Oral exam 2 · 114 學年度 國北教大 國小教育學程（雙語組）</div><h1 class="t">教育學程口試準備</h1>
+    <div class="facts"><div class="fact"><div class="l">口試日期</div>2025.08.18</div><div class="fact"><div class="l">準備期間</div>2025.07.09 – 08.17 · 11 堂</div><div class="fact"><div class="l">三大題型</div>自我介紹 · 班級經營 · 雙語／CLIL</div></div></header>`;
+    const order = ['lesson 1','Lesson 2','Lesson 3 (Mock1)','Lesson 4 (Mock 2)','Lesson 5 (Mock 3)','Lesson 6 (Mock 4)','L7~11','(unsectioned)'];
+    const label = {'lesson 1':'L1 Tell Me About Yourself','Lesson 2':'L2 Three Essential Qualities','Lesson 3 (Mock1)':'L3 Mock 1','Lesson 4 (Mock 2)':'L4 Mock 2','Lesson 5 (Mock 3)':'L5 Mock 3 · Difficult Questions','Lesson 6 (Mock 4)':'L6 Mock 4 · Final','L7~11':'L7 – L11 CLIL 與模擬面試','(unsectioned)':'考古題、素材庫與其他'};
+    let cardsHtml = '', nc = 0;
+    for(const s of order){
+      const cs = e.cards.filter(c=>c.sec===s && (c.b||'').trim());
+      if(!cs.length) continue; nc += cs.length;
+      cardsHtml += `<h3 class="mini">${esc(label[s])}</h3>${itemList(cs.map(c=>({t:c.t,b:c.b})))}`;
+    }
+    list = [
+      {id:'bank', k:'voc', label:'口試問題集', count:e.writings.length, html:itemList(e.writings.map(w=>({name:w.name,md:w.md,href:w.href})),{open:true})},
+      {id:'les', label:'上課筆記', count:e.lessons.length, sub:'Google Doc「Kay」', html:itemList(e.lessons.map(l=>({title:fmt(l.date)+' '+l.title,md:l.md})))},
+      {id:'hep', label:'Heptabase 卡片', count:nc, sub:'season_5', html:cardsHtml},
+      {id:'rec', label:'錄音錄影', count:e.recs.length, sub:'資料夾「114國北雙語面試Nicola」', html:recHtml(e.recs)}];
+  }
+  panes(root, list, 'oral_'+which, 'bank');
+}
+
+function route(){
+  const hsh = location.hash.slice(1);
+  const oral = hsh.startsWith('oral');
+  $('#view-topics').hidden = oral; $('#view-oral').hidden = !oral;
+  $('#tab-topics').setAttribute('aria-selected', !oral); $('#tab-oral').setAttribute('aria-selected', oral);
+  if(oral) renderOral(hsh === 'oral-edu' ? 'edu' : 'grad');
+  else if(hsh.startsWith('t-')) renderTopic(hsh.slice(2));
+  else renderOverview();
+  if(!oral && hsh.startsWith('t-') && window.innerWidth <= 820) $('#page').scrollIntoView();
+  else window.scrollTo(0,0);
+}
+$('#tab-topics').onclick = () => location.hash = 'all';
+$('#tab-oral').onclick = () => location.hash = 'oral-grad';
+$('#st-grad').onclick = () => location.hash = 'oral-grad';
+$('#st-edu').onclick = () => location.hash = 'oral-edu';
+let tmr; $('#q').oninput = e => { clearTimeout(tmr); tmr = setTimeout(()=>{ query = e.target.value.trim(); const h=location.hash.slice(1); h.startsWith('t-')?renderTopic(h.slice(2)):renderOverview(); }, 200); };
+window.addEventListener('hashchange', route);
+$('#lb').onclick = () => $('#lb').close();
+route();
+</script>
+
+</body></html>
