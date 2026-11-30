@@ -217,6 +217,85 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
 .rt{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;padding:5px 12px;border-radius:10px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;line-height:1.4}
 .rt:hover{box-shadow:inset 0 0 0 1.5px var(--deep)}
 .rt:focus-visible{outline:2px solid var(--accent)}
+/* 單字練習（vocab.js） */
+.star{all:unset;cursor:pointer;flex:none;font-size:17px;line-height:1;padding:3px 4px;border-radius:6px;color:var(--muted)}
+.star[aria-pressed="true"]{color:hsl(40 90% 48%)}
+.star:hover{background:var(--soft)}
+.star:focus-visible{outline:2px solid var(--accent)}
+.star.big{font-size:26px;padding:6px 8px}
+.wr{position:relative}
+.star.corner{position:absolute;top:6px;right:6px}
+.wr .ww{padding-right:24px}
+.vgo{margin:-6px 0 14px;font-size:14px}
+.vhero .facts{margin-top:4px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:16px 0 14px}
+.vbar .ptabs{margin:0}
+.vscope{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.vscope select{font:14px var(--body);padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);max-width:min(260px,60vw)}
+.vtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.vtools .search{flex:1 1 240px;width:auto}
+.vchk{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:6px}
+.vw{padding:10px 12px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;gap:3px;min-width:0}
+.vw.used{background:hsl(45 var(--ts) var(--tl))}
+.vwh{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.vex{margin:4px 0 0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.vex mark,.clz mark{background:var(--mark);color:var(--markink);padding:0 3px;border-radius:3px}
+.vex .src,p.src{font:11px var(--mono);color:var(--muted)}
+.vex .part{font:10px var(--mono);background:var(--line);padding:1px 6px;border-radius:4px;margin-right:4px}
+.vmeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.vtopic{font:11px/1.5 var(--mono);text-decoration:none;color:var(--deep);background:var(--tint);padding:1px 8px;border-radius:999px}
+.vtopic:hover{background:var(--mid)}
+.vp{font:11px var(--mono);color:var(--muted);margin-left:auto}
+.vp.bad{color:hsl(352 var(--ds) var(--dl))}
+.vprog{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font:12px var(--mono);color:var(--muted);margin-bottom:12px}
+.fcwrap{position:relative;max-width:620px;margin:0 auto}
+.fcwrap>.star{position:absolute;top:8px;right:8px;z-index:1}
+.fc{cursor:pointer;min-height:260px;border-radius:18px;padding:28px clamp(18px,4vw,36px);background:hsl(212 var(--ts) var(--tl));display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fc.flipped{background:var(--sheet);text-align:left;justify-content:flex-start}
+.fc.flipped .fcf{display:none}
+.fcw{font:800 clamp(28px,5vw,40px)/1.15 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.fcw.sm{font-size:24px;padding-right:36px}
+.fch{font-size:13px;color:var(--muted);margin:14px 0 0}
+.fcg{font-size:18px;margin:10px 0 6px}
+.muted{color:var(--muted);font-size:14px}
+.dict{display:inline-block;margin-top:12px;font-size:13px}
+.vact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.vbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:500 14px var(--body);padding:9px 18px;border-radius:999px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line)}
+.vbtn:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.vbtn:focus-visible{outline:2px solid var(--accent)}
+.vbtn[disabled]{opacity:.45;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}
+.vbtn.ok{background:hsl(150 var(--ts) var(--tl));box-shadow:inset 0 0 0 1.5px hsl(150 var(--ds) var(--dl))}
+.vbtn.bad{background:hsl(352 var(--ts) var(--tl));box-shadow:inset 0 0 0 1.5px hsl(352 var(--ds) var(--dl))}
+kbd{font:10px var(--mono);padding:1px 5px;border-radius:4px;background:var(--soft);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.clz{font-size:clamp(17px,2.4vw,20px);line-height:1.8;margin:6px 0 4px;max-width:70ch;overflow-wrap:anywhere}
+.blank{font-family:var(--mono);color:var(--accent);letter-spacing:1px}
+.clz mark.miss{background:hsl(352 var(--ts) var(--tl));color:var(--ink)}
+.vhint{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.vhint span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.vform{display:flex;gap:8px;margin-top:14px;max-width:480px}
+.vform .search{flex:1}
+.vres{margin-top:14px;padding:12px 16px;border-radius:12px}
+.vres.good{background:hsl(150 var(--ts) var(--tl))}
+.vres.miss{background:hsl(352 var(--ts) var(--tl))}
+.vres .ww{font:700 17px var(--display)}
+.qw{display:flex;align-items:center;justify-content:center;gap:4px;padding:18px 0 4px;text-align:center}
+.qw+.note{text-align:center;margin-top:0}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;max-width:720px;margin:12px auto 0}
+.qopt{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.qopt:hover:not([disabled]){box-shadow:inset 0 0 0 1.5px var(--accent)}
+.qopt:focus-visible{outline:2px solid var(--accent)}
+.qopt[disabled]{cursor:default}
+.qopt.good{background:hsl(150 var(--ts) var(--tl));box-shadow:inset 0 0 0 1.5px hsl(150 var(--ds) var(--dl))}
+.qopt.miss{background:hsl(352 var(--ts) var(--tl));box-shadow:inset 0 0 0 1.5px hsl(352 var(--ds) var(--dl))}
+#qres{max-width:720px;margin:0 auto}
+.vsum{text-align:center}
+.vsum h2{font:700 22px var(--display);margin:6px 0 14px}
+.vsum .vstat{justify-content:center}
+.vbackup{margin-top:20px}
+.vbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vmsg{font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -224,6 +303,7 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
   <p class="brand"><i aria-hidden="true"><b class="sc s1"></b><b class="sc s3"></b><b class="sc s5"></b><b class="sc s8"></b></i>Nicola 英文課複習本</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-topics" aria-selected="true">主題複習</button>
+    <button class="tab" role="tab" id="tab-vocab" aria-selected="false">單字練習</button>
     <button class="tab" role="tab" id="tab-oral" aria-selected="false">口試專區</button>
   </div>
 </div></header>
@@ -245,12 +325,16 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
     </div>
     <article id="oral"></article>
   </div>
+  <div id="view-vocab" hidden>
+    <article id="vocab"></article>
+  </div>
 </main>
 <dialog class="lb" id="lb"><img alt=""><p></p></dialog>
 
 <script src="vendor/marked.min.js"></script>
 <script src="data.js"></script>
 <script src="categories.js"></script>
+<script src="vocab.js"></script>
 <script>
 const D = window.DATA;
 const $ = s => document.querySelector(s);
@@ -368,7 +452,8 @@ function itemList(arr, opts={}){
 function vocabHtml(v){
   const used = v.words.filter(w=>w.uses.length);
   let h = `<div class="vstat"><div><strong>${v.words.length}</strong>個字詞</div><div><strong>${used.length}</strong>個有我的例句</div><div><strong>${v.cards.length}</strong>張單字卡</div></div>`;
-  if(v.words.length) h += `<div class="wl">${v.words.map(w=>`<div class="wr${w.uses.length?' used':''}"><span class="ww">${esc(w.w)}</span>${(w.g||'').length>1?`<span class="wg">${esc(w.g)}</span>`:''}<span class="wt">${w.src.startsWith('Nicola')?esc(w.src.replace('Nicola ','')+' 課堂'):'單字卡'}${w.uses.length?' · 有例句':''}</span></div>`).join('')}</div>
+  if(v.words.length && v.key) h += `<p class="vgo"><a href="#vocab-cards~t:${v.key}">用單字卡練習這個主題的 ${v.words.length} 個字 →</a></p>`;
+  if(v.words.length) h += `<div class="wl">${v.words.map(w=>`<div class="wr${w.uses.length?' used':''}">${vocabStar(w.w,' corner')}<span class="ww">${esc(w.w)}</span>${(w.g||'').length>1?`<span class="wg">${esc(w.g)}</span>`:''}<span class="wt">${w.src.startsWith('Nicola')?esc(w.src.replace('Nicola ','')+' 課堂'):'單字卡'}${w.uses.length?' · 有例句':''}</span></div>`).join('')}</div>
     <div class="legend"><span><i class="u"></i>找得到我的例句</span><span><i></i>課堂或單字卡收錄</span></div>`;
   if(used.length) h += `<h3 class="mini">我怎麼用這些字</h3><ul class="uses">${used.map(w=>`<li><div class="w">${esc(w.w)}</div>${(w.g||'').length>1?`<div class="g">${esc(w.g)}</div>`:''}${w.uses.map(u=>`<p class="s">${u.part?'<span class="part">相近</span>':''}${esc(u.s.slice(0,u.i))}<mark>${esc(u.s.slice(u.i,u.j))}</mark>${esc(u.s.slice(u.j))} <span class="src">· ${esc(clean(u.src))}</span></p>`).join('')}</li>`).join('')}</ul>`;
   if(v.cards.length) h += `<h3 class="mini">原始單字卡</h3><div class="cards">${itemList(v.cards.map(c=>({t:c.t,b:c.b})))}</div>`;
@@ -409,7 +494,7 @@ function renderTopic(key){
   if(!t) return renderOverview();
   renderIndex(key);
   const [sn] = D.seasons[t.season];
-  const v = t.vocab || {words:[],cards:[]};
+  const v = {...(t.vocab || {words:[],cards:[]}), key:t.key};
   const vt = new Set(v.cards.map(c=>c.t));
   const lessons = t.lessons.map(l => ({title: fmt(l.date)+' 上課筆記', md:l.md}));
   const cards = t.cards.filter(c => (c.b || c.k==='videoCard') && !vt.has(c.t)).map(c => ({t:c.t, b:c.b || '（影片卡）', k:c.k==='card'?'':c.k.replace('Card','').replace('Element','')}));
@@ -515,18 +600,20 @@ function renderOral(which){
 
 function route(){
   const hsh = location.hash.slice(1);
-  const oral = hsh.startsWith('oral');
-  $('#view-topics').hidden = oral; $('#view-oral').hidden = !oral;
-  $('#tab-topics').setAttribute('aria-selected', !oral); $('#tab-oral').setAttribute('aria-selected', oral);
-  if(oral) renderOral(hsh === 'oral-edu' ? 'edu' : 'grad');
+  const oral = hsh.startsWith('oral'), voc = hsh.startsWith('vocab');
+  $('#view-topics').hidden = oral || voc; $('#view-oral').hidden = !oral; $('#view-vocab').hidden = !voc;
+  $('#tab-topics').setAttribute('aria-selected', !oral && !voc); $('#tab-oral').setAttribute('aria-selected', oral); $('#tab-vocab').setAttribute('aria-selected', voc);
+  if(voc){ const [m, sc] = hsh.split('~'); renderVocab(m.slice(6), sc && decodeURIComponent(sc)); }
+  else if(oral) renderOral(hsh === 'oral-edu' ? 'edu' : 'grad');
   else if(hsh.startsWith('t-')) renderTopic(hsh.slice(2));
   else if(hsh.startsWith('c-') && CAT[hsh.slice(2)]){ setMode('cat'); curCat = hsh.slice(2); renderOverview(); }
   else renderOverview();
-  if(!oral && hsh.startsWith('t-') && window.innerWidth <= 820) $('#page').scrollIntoView();
+  if(!oral && !voc && hsh.startsWith('t-') && window.innerWidth <= 820) $('#page').scrollIntoView();
   else window.scrollTo(0,0);
 }
 $('#tab-topics').onclick = () => location.hash = 'all';
 $('#tab-oral').onclick = () => location.hash = 'oral-grad';
+$('#tab-vocab').onclick = () => location.hash = 'vocab-list';
 $('#st-grad').onclick = () => location.hash = 'oral-grad';
 $('#st-edu').onclick = () => location.hash = 'oral-edu';
 let tmr; $('#q').oninput = e => { clearTimeout(tmr); tmr = setTimeout(()=>{ query = e.target.value.trim(); const h=location.hash.slice(1); h.startsWith('t-')?renderTopic(h.slice(2)):renderOverview(); }, 200); };
