@@ -8,8 +8,8 @@
 .
 ├── index.html          # 主頁面：HTML、CSS 與全部互動 JavaScript（hash 路由、搜尋、分頁、燈箱）
 ├── data.js             # 全部內容資料（window.DATA：主題、筆記、單字、寫作、口試資料）
-├── files/              # 128 份 PDF（教材、寫作作業）
-├── img/                # 84 張圖片（各主題「圖片」分頁）
+├── files/              # 127 份 PDF（教材、寫作作業）
+├── img/                # 85 張圖片（各主題「圖片」分頁）
 ├── vendor/
 │   ├── marked.min.js   # Markdown 解析器 marked v12.0.2（原本從 cdnjs 載入，改成本地檔）
 │   └── marked.LICENSE.md
