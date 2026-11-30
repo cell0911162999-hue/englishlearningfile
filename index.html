@@ -179,6 +179,44 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
 .fact{background:var(--sheet);border-radius:12px;padding:8px 12px;font-size:14px}
 .fact .l{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .hl{background:var(--mark);color:var(--markink);padding:0 2px;border-radius:2px}
+/* 主題分類（categories.js）：每個分類有自己的色相，季別標籤仍用季別色 */
+.cc{--tint:hsl(var(--h) var(--ts) var(--tl));--mid:hsl(var(--h) var(--ts) var(--ml));--deep:hsl(var(--h) var(--ds) var(--dl))}
+.modes{display:flex;gap:4px;margin-top:12px;background:var(--soft);padding:3px;border-radius:12px}
+.mode{all:unset;cursor:pointer;flex:1;text-align:center;font:500 13px var(--body);padding:6px 0;border-radius:9px;color:var(--muted)}
+.mode[aria-selected="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .12);font-weight:700}
+.mode:focus-visible{outline:2px solid var(--accent)}
+.ctabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.ctab{all:unset;cursor:pointer;font:500 12.5px/1.4 var(--body);padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--deep)}
+.ctab:hover{background:var(--mid)}
+.ctab[aria-selected="true"]{background:var(--deep);color:var(--sheet)}
+.ctab:focus-visible{outline:2px solid var(--accent)}
+.from{font:500 11px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.from b{color:var(--deep)}
+.tlist .tt{display:flex;flex-direction:column;min-width:0}
+.tsub{font:12px var(--body);color:var(--muted);margin:10px 10px 2px}
+.catchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.catchip{all:unset;cursor:pointer;font:500 12px/1.5 var(--body);padding:2px 10px;border-radius:999px;background:var(--sheet);color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
+.catchip.main{background:var(--deep);color:var(--sheet)}
+.catchip:focus-visible{outline:2px solid var(--accent)}
+.catmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:16px}
+.cm{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-radius:12px;padding:10px 14px;background:var(--tint)}
+.cm:hover{background:var(--mid)}
+.cm[aria-selected="true"]{background:var(--deep);color:var(--sheet)}
+.cm[aria-selected="true"] .ce,.cm[aria-selected="true"] .cd{color:var(--sheet)}
+.cm:focus-visible{outline:2px solid var(--accent)}
+.cm .cn{font:700 15px/1.3 var(--display)}
+.cm .ce{font:11px var(--mono);color:var(--deep)}
+.cm .cd{font-size:12px;line-height:1.5;color:var(--muted)}
+.secsub{font:500 14px var(--body);color:var(--muted);margin:20px 0 0}
+.related{margin-top:28px}
+.related h3.mini{margin-top:0}
+.relgrp{margin:0 0 14px}
+.relh{font:700 14px var(--display);color:var(--deep);margin:0 0 6px}
+.relh small{font:11px var(--mono);color:var(--muted);margin-left:6px}
+.rels{display:flex;flex-wrap:wrap;gap:6px}
+.rt{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;padding:5px 12px;border-radius:10px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;line-height:1.4}
+.rt:hover{box-shadow:inset 0 0 0 1.5px var(--deep)}
+.rt:focus-visible{outline:2px solid var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -194,6 +232,7 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
   <div id="view-topics" class="grid">
     <aside>
       <input id="q" class="search" type="search" placeholder="搜尋主題、單字、筆記…" aria-label="搜尋">
+      <div id="modes" class="modes" role="tablist" aria-label="分類方式"><button class="mode" role="tab" data-m="cat">依主題分類</button><button class="mode" role="tab" data-m="season">依季別</button></div>
       <div id="stabs" class="stabs" role="tablist" aria-label="Season"></div>
       <div id="index"></div>
     </aside>
@@ -211,6 +250,7 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
 
 <script src="vendor/marked.min.js"></script>
 <script src="data.js"></script>
+<script src="categories.js"></script>
 <script>
 const D = window.DATA;
 const $ = s => document.querySelector(s);
@@ -220,6 +260,20 @@ const fmt = d => d ? d.replaceAll('-', '.') : '';
 const clean = s => String(s||'').replace(/\*\*/g,'');
 let query = '';
 let curSeason = String(Math.max(...D.topics.map(t=>t.season)));
+/* 主題分類 */
+const CATS = window.CATS || {cats:[], map:{}};
+const CAT = Object.fromEntries(CATS.cats.map(([id,name,en,h,desc]) => [id, {id,name,en,h,desc}]));
+const catsOf = t => (CATS.map[t.key] || []).filter(c => CAT[c]);
+const mainCat = t => catsOf(t)[0];
+const hasCats = CATS.cats.length > 0;
+let mode = 'cat';
+try { const m = localStorage.getItem('nicola-mode'); if(m === 'season' || m === 'cat') mode = m; } catch(e) {}
+if(!hasCats) mode = 'season';
+let curCat = CATS.cats[0]?.[0] || '';
+const setMode = m => { mode = m; try { localStorage.setItem('nicola-mode', m); } catch(e) {} };
+const hue = id => `style="--h:${CAT[id].h}"`;
+const ccAttr = id => `class="cc" ${hue(id)}`;
+const fromTag = t => `<span class="from sc s${t.season}"><b>S${t.season}</b> · ${t.dates[0] ? fmt(t.dates[0]) : '沒有日期'}</span>`;
 const paneState = {};
 
 function hilite(html){
@@ -234,7 +288,51 @@ function matches(t){
   return hay.includes(q);
 }
 
+function renderModes(){
+  $('#modes').hidden = !hasCats;
+  $('#modes').querySelectorAll('.mode').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.m === mode);
+    b.onclick = () => {
+      if(b.dataset.m === mode) return;
+      setMode(b.dataset.m);
+      const h = location.hash.slice(1);
+      if(h.startsWith('t-')) renderIndex(h.slice(2));
+      else if(h.startsWith('c-') && mode === 'season') location.hash = 'all';
+      else renderOverview();
+    };
+  });
+}
 function renderIndex(cur, keep){
+  renderModes();
+  return mode === 'cat' ? catIndex(cur, keep) : seasonIndex(cur, keep);
+}
+function catIndex(cur, keep){
+  if(cur && !keep){ const t = D.topics.find(x=>x.key===cur); if(t && mainCat(t)) curCat = mainCat(t); }
+  const st = $('#stabs'); st.className = 'ctabs'; st.setAttribute('aria-label', '主題分類');
+  st.innerHTML = CATS.cats.map(([id,name,en]) => `<button class="ctab cc" ${hue(id)} role="tab" data-c="${id}" aria-selected="${!query && id===curCat}" title="${esc(en)}">${esc(name)}</button>`).join('');
+  st.querySelectorAll('.ctab').forEach(b => { b.onclick = () => {
+    curCat = b.dataset.c; if(query){ query=''; $('#q').value=''; }
+    const h = location.hash.slice(1);
+    if(h.startsWith('t-')) renderIndex(h.slice(2), true); else location.hash = 'c-'+curCat;
+  }; });
+  const item = t => `<li><button data-key="${t.key}" aria-current="${t.key===cur}"><span class="tt"><span>${esc(t.title)}</span>${fromTag(t)}</span><span class="zh">${esc(t.zh)}</span></button></li>`;
+  let h = `<button class="ovbtn" data-key="" aria-current="${!cur}">← 全部主題總覽</button>`;
+  let n = 0;
+  for (const [id] of (query ? CATS.cats : [[curCat]])) {
+    const c = CAT[id];
+    const list = D.topics.filter(t => mainCat(t)===id && matches(t));
+    const also = query ? [] : D.topics.filter(t => catsOf(t).indexOf(id) > 0);
+    if (!list.length) continue;
+    n += list.length;
+    h += `<div ${ccAttr(id)}><div class="shead"><b>${esc(c.name)}</b><span>${esc(c.en)} · ${list.length} 個主題</span></div><ul class="tlist">` + list.map(item).join('') + '</ul>' +
+      (also.length ? `<p class="tsub">也和「${esc(c.name)}」有關</p><ul class="tlist">` + also.map(item).join('') + '</ul>' : '') + '</div>';
+  }
+  if(query) h = `<p class="shint">「${esc(query)}」出現在 ${n} 個主題</p>` + h;
+  $('#index').innerHTML = h;
+  $('#index').querySelectorAll('[data-key]').forEach(b => b.onclick = () => { location.hash = b.dataset.key ? 't-'+b.dataset.key : (mode==='cat' ? 'c-'+curCat : 'all'); });
+}
+function seasonIndex(cur, keep){
+  const st = $('#stabs'); st.className = 'stabs'; st.setAttribute('aria-label', 'Season');
   const by = {};
   D.topics.forEach(t => (by[t.season] ||= []).push(t));
   if(cur && !keep){ const t = D.topics.find(x=>x.key===cur); if(t) curSeason = String(t.season); }
@@ -317,7 +415,9 @@ function renderTopic(key){
   const cards = t.cards.filter(c => (c.b || c.k==='videoCard') && !vt.has(c.t)).map(c => ({t:c.t, b:c.b || '（影片卡）', k:c.k==='card'?'':c.k.replace('Card','').replace('Element','')}));
   const writ = t.writings.map(w => ({name:w.name, md:w.md || '這份作業只有 PDF 版本，點下方連結開啟。', href:w.href}));
   const page = $('#page');
-  page.innerHTML = `<header class="hero sc s${t.season}"><div class="eyebrow">${esc(sn)}</div><h1 class="t">${esc(t.title)}</h1><p class="zhname">${esc(t.zh)}</p>
+  const tc = catsOf(t);
+  const chips = tc.length ? `<div class="catchips">${tc.map((c,i)=>`<button class="catchip cc${i?'':' main'}" ${hue(c)} data-c="${c}" title="${i?'相關分類':'主分類'}">${esc(CAT[c].name)}</button>`).join('')}</div>` : '';
+  page.innerHTML = `<header class="hero sc s${t.season}"><div class="eyebrow">${esc(sn)} · 資料夾 Nicola season_${t.season}</div><h1 class="t">${esc(t.title)}</h1><p class="zhname">${esc(t.zh)}</p>${chips}
     <div class="dates">${t.dates.map(d=>`<span class="date">${fmt(d)}</span>`).join('') || '<span class="date">沒有日期紀錄</span>'}</div></header>`;
   panes(page, [
     {id:'voc', label:'單字本', count:v.words.length||v.cards.length, sub:'課堂收錄的字和我的 Heptabase 單字卡', html:vocabHtml(v)},
@@ -328,8 +428,22 @@ function renderTopic(key){
     {id:'hep', label:'Heptabase 卡片', count:cards.length, sub:`Nicola season_${t.season}`, html:`<div class="cards">${itemList(cards,{kind:true})}</div>`},
     {id:'rec', label:'錄音錄影', count:t.recs.length, html:recHtml(t.recs)},
   ], 'topic', 'voc');
+  page.querySelectorAll('.catchip').forEach(b => { b.onclick = () => { setMode('cat'); curCat = b.dataset.c; location.hash = 'c-'+b.dataset.c; }; });
+  if(tc.length){
+    const groups = tc.map(c => {
+      const list = D.topics.filter(x => x.key!==t.key && mainCat(x)===c);
+      return list.length ? `<div class="relgrp" ${ccAttr(c)}><div class="relh">${esc(CAT[c].name)}<small>${list.length} 個主題</small></div><div class="rels">${list.map(x=>`<button class="rt" data-key="${x.key}"><span>${esc(x.title)}</span>${fromTag(x)}</button>`).join('')}</div></div>` : '';
+    }).join('');
+    if(groups){
+      page.insertAdjacentHTML('beforeend', `<section class="related"><h3 class="mini">相關主題</h3>${groups}</section>`);
+      page.querySelectorAll('.rt').forEach(b => b.onclick = () => location.hash = 't-'+b.dataset.key);
+    }
+  }
 }
 
+function ovCard(t, withFrom){
+  return `<button class="ov" data-key="${t.key}"><span class="n">${esc(t.title)}</span><span class="z">${esc(t.zh)}</span><span class="c">${withFrom ? `<span class="sc s${t.season}">S${t.season} · ${t.dates[0]?fmt(t.dates[0]):'—'}</span>` : `<span>${t.dates[0]?fmt(t.dates[0]):'—'}</span>`}${t.vocab?.words.length?`<span>單字 ${t.vocab.words.length}</span>`:''}${t.writings.length?`<span>寫作 ${t.writings.length}</span>`:''}${(t.images||[]).length?`<span>圖 ${t.images.length}</span>`:''}</span></button>`;
+}
 function renderOverview(){
   renderIndex('');
   const ts = D.topics.filter(matches);
@@ -337,15 +451,31 @@ function renderOverview(){
   const seasons = [...new Set(ts.map(t=>String(t.season)))].filter(s=>query||s===curSeason);
   let h = `<div class="ovhead"><div><div class="eyebrow" style="color:var(--muted)">2023.11 – 2026 · 與 Nicola 的課</div><h1 class="t">全部主題</h1></div>
     <div class="stats"><div><strong>${D.topics.length}</strong>主題</div><div><strong>${nL}</strong>堂筆記</div><div><strong>${nV}</strong>個單字</div><div><strong>${nW}</strong>份寫作</div></div></div>`;
+  if(mode === 'cat'){
+    const cats = CATS.cats.map(c=>c[0]).filter(id => query ? ts.some(t=>mainCat(t)===id) : id===curCat);
+    if(!query) h += `<div class="catmap" role="tablist" aria-label="主題分類">${CATS.cats.map(([id,name,en,,desc]) => {
+      const n1 = D.topics.filter(t=>mainCat(t)===id).length, n2 = D.topics.filter(t=>catsOf(t).indexOf(id)>0).length;
+      return `<button class="cm cc" ${hue(id)} role="tab" data-c="${id}" aria-selected="${id===curCat}"><span class="cn">${esc(name)}</span><span class="ce">${esc(en)} · ${n1} 個主題${n2?` · 另 ${n2} 個相關`:''}</span><span class="cd">${esc(desc)}</span></button>`; }).join('')}</div>`;
+    if(!cats.length) h += `<p class="empty" style="margin-top:20px">沒有符合「${esc(query)}」的主題。</p>`;
+    for(const id of cats){
+      const c = CAT[id];
+      const list = ts.filter(t=>mainCat(t)===id);
+      const also = query ? [] : D.topics.filter(t=>catsOf(t).indexOf(id)>0);
+      h += `<div ${ccAttr(id)}><h2 class="secttl">${esc(c.name)}<small>${esc(c.en)} · ${list.length} 個主題</small></h2><div class="ovgrid">${list.map(t=>ovCard(t,true)).join('')}</div>` +
+        (also.length ? `<p class="secsub">也和「${esc(c.name)}」有關的主題</p><div class="ovgrid">${also.map(t=>ovCard(t,true)).join('')}</div>` : '') + `</div>`;
+    }
+  } else {
   if(!seasons.length) h += `<p class="empty" style="margin-top:20px">沒有符合「${esc(query)}」的主題。</p>`;
   for(const s of seasons){
     const [name, range] = D.seasons[s];
     const list = ts.filter(t=>String(t.season)===s);
     h += `<div class="sc s${s}"><h2 class="secttl">${esc(name)}<small>${esc(range)}</small></h2><div class="ovgrid">` + list.map(t=>`<button class="ov" data-key="${t.key}"><span class="n">${esc(t.title)}</span><span class="z">${esc(t.zh)}</span><span class="c"><span>${t.dates[0]?fmt(t.dates[0]):'—'}</span>${t.vocab?.words.length?`<span>單字 ${t.vocab.words.length}</span>`:''}${t.writings.length?`<span>寫作 ${t.writings.length}</span>`:''}${(t.images||[]).length?`<span>圖 ${t.images.length}</span>`:''}</span></button>`).join('') + `</div></div>`;
   }
+  }
   if(!query) h += `<details class="item" style="margin-top:28px"><summary>Nicola 擬定的下一階段課程（18 個主題）</summary><div class="md">${md(D.curriculum)}</div></details>`;
   $('#page').innerHTML = h;
   $('#page').querySelectorAll('.ov').forEach(b => b.onclick = () => location.hash = 't-'+b.dataset.key);
+  $('#page').querySelectorAll('.cm').forEach(b => b.onclick = () => location.hash = 'c-'+b.dataset.c);
 }
 
 function renderOral(which){
@@ -390,6 +520,7 @@ function route(){
   $('#tab-topics').setAttribute('aria-selected', !oral); $('#tab-oral').setAttribute('aria-selected', oral);
   if(oral) renderOral(hsh === 'oral-edu' ? 'edu' : 'grad');
   else if(hsh.startsWith('t-')) renderTopic(hsh.slice(2));
+  else if(hsh.startsWith('c-') && CAT[hsh.slice(2)]){ setMode('cat'); curCat = hsh.slice(2); renderOverview(); }
   else renderOverview();
   if(!oral && hsh.startsWith('t-') && window.innerWidth <= 820) $('#page').scrollIntoView();
   else window.scrollTo(0,0);
