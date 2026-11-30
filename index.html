@@ -248,6 +248,19 @@ dialog.lb p{color:var(--onimg);font:12px var(--mono);margin:6px 0 0;text-align:c
 .vtopic:hover{background:var(--mid)}
 .vp{font:11px var(--mono);color:var(--muted);margin-left:auto}
 .vp.bad{color:hsl(352 var(--ds) var(--dl))}
+.vp.due{color:hsl(352 var(--ds) var(--dl));font-weight:500}
+.vstate{display:flex;align-items:center;gap:8px;margin-top:6px}
+.vstate .vp{margin-left:0}
+.lvl{display:inline-flex;gap:3px}
+.lvl i{width:8px;height:8px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:hsl(150 var(--ds) var(--dl))}
+.vgo-row{margin:14px 0 0}
+.vgo-row .vbtn{font-weight:700}
+.vsels{display:flex;flex-wrap:wrap;gap:8px 14px}
+.vsels .vscope[hidden]{display:none}
+.again{font-weight:700;color:hsl(352 var(--ds) var(--dl))}
+.vnext{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;color:var(--muted);margin:4px 0 0}
+.vnext b{color:var(--ink)}
 .vprog{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font:12px var(--mono);color:var(--muted);margin-bottom:12px}
 .fcwrap{position:relative;max-width:620px;margin:0 auto}
 .fcwrap>.star{position:absolute;top:8px;right:8px;z-index:1}
