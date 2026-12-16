@@ -1,6 +1,6 @@
 # Nicola 英文課複習本
 
-這個網站原本做成 Claude Artifact，現在移到這個 repo 獨立運作。它是純靜態網站，不需要建置步驟，GitHub Pages 可以直接部署。
+這個網站原本做成 Claude Artifact，現在移到這個 repo 獨立運作。它是純靜態網站，不需要建置步驟，部署在 Cloudflare Pages 並以 Cloudflare Access 限制登入。
 
 ## 檔案結構
 
@@ -15,11 +15,10 @@
 ├── vendor/
 │   ├── marked.min.js   # Markdown 解析器 marked v12.0.2（原本從 cdnjs 載入，改成本地檔）
 │   └── marked.LICENSE.md
-├── .nojekyll           # 讓 GitHub Pages 跳過 Jekyll 處理，檔案原樣提供
 └── README.md
 ```
 
-所有資源都用相對路徑引用，所以不論網址是 `https://<帳號>.github.io/englishlearningfile/` 還是自訂網域，都能正常運作。
+所有資源都用相對路徑引用，放在任何網址或子路徑下都能正常運作，也可以直接在電腦上打開 `index.html`。
 
 ## 兩種瀏覽方式
 
@@ -54,13 +53,39 @@
 | `#oral-grad` | 口試專區：研究所 |
 | `#oral-edu` | 口試專區：教育學程 |
 
-## 部署到 GitHub Pages
+## 部署：Cloudflare Pages ＋ Cloudflare Access（私人網站）
 
-1. 把網站合併到你要發布的分支（例如 `main`）。
-2. 在 GitHub 打開 repo，進入 **Settings → Pages**。
-3. **Source** 選 **Deploy from a branch**。
-4. **Branch** 選 `main`，資料夾選 `/ (root)`，按 **Save**。
-5. 等一到兩分鐘，網站就會出現在 `https://<帳號>.github.io/englishlearningfile/`。
+網站內容是個人筆記，所以部署在 Cloudflare Pages，並用 Cloudflare Access 限制只有指定的 email 能登入。GitHub Pages 沒辦法設成需要登入才能看，所以不使用。
+
+Cloudflare 的介面常改版，選單名稱可能跟下面略有不同。
+
+### 1. 建立 Pages 專案
+1. 登入 Cloudflare，進入 **Workers & Pages → 建立（Create）→ Pages → 連接 Git（Connect to Git）**。
+2. 授權 Cloudflare 存取 GitHub，選擇 `englishlearningfile` 這個 repo。
+3. 建置設定：
+   - Production branch：`main`
+   - Framework preset：`None`
+   - Build command：留空
+   - Build output directory：`/`
+4. 部署完成後，網址會是 `https://<專案名稱>.pages.dev`。
+
+### 2. 設定 Cloudflare Access（只有自己能看）
+1. 進入 **Zero Trust**。第一次使用要選方案，選 **Free**（50 位使用者以內免費）。
+2. **Access → Applications → Add an application → Self-hosted**。
+3. 加入兩個網域：
+   - `<專案名稱>.pages.dev`：正式網址。
+   - `*.<專案名稱>.pages.dev`：每次部署和其他分支的預覽網址。沒加的話，預覽網址會是公開的。
+4. 新增政策：Action 選 **Allow**，Include 選 **Emails**，填入自己的 email。
+5. 登入方式使用預設的 **One-time PIN**：登入時 Cloudflare 會把驗證碼寄到信箱。
+6. 用無痕視窗打開網址確認：會先出現 Cloudflare 登入頁，輸入 email 和驗證碼後才看得到網站。
+
+### 3. 關閉公開的部分
+確認 Cloudflare 的網站可以正常登入後：
+1. GitHub repo 的 **Settings → Pages**：取消發布 GitHub Pages 網站。
+2. GitHub repo 的 **Settings → General → Danger Zone → Change visibility**：改成 **Private**。
+3. 回 Cloudflare 確認網站仍會隨 `main` 更新。若 GitHub 授權只限部分 repo，要確認仍包含這個 repo。
+
+之後只要合併到 `main`，Cloudflare 就會自動重新部署。
 
 ## 本機預覽
 
