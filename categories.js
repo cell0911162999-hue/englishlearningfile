@@ -21,7 +21,7 @@ window.CATS = {
     slt:['psy','edu'], procrastination:['psy','edu'], habits:['psy','life'], flow:['psy','work','emo'],
     motivation:['psy','work','edu'], decisions:['psy','phi'], regrets:['psy','emo','phi'],
     identity:['psy','phi','emo'], nostalgia:['psy','emo'], embarrassing:['psy','rel','emo'],
-    selfimp:['psy','phi','edu'], failure:['psy','phi','edu'],
+    selfimp:['psy','phi','edu'], failure:['psy','phi','edu'], nurture:['psy','phi','edu'],
     // 情緒與身心健康
     badday:['emo','psy'], feelings:['emo','rel'], emotions:['emo','lit'], wellbeing:['emo','psy'],
     pressure:['emo','psy','work'], winter:['emo','psy'], sleep:['emo','edu'], diet:['emo','life'],
