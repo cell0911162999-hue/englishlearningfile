@@ -37,6 +37,7 @@
 
   /* 合併後的單字清單 */
   let WORDS = null;
+  const BYTOPIC = new Map();   // 主題 key → 這個主題的字
   function words(){
     if(WORDS) return WORDS;
     const by = new Map();
@@ -47,7 +48,11 @@
         if(!e){ e = {id, w: w.w.replace(/\s+/g, ' ').trim(), g: '', uses: [], topics: []}; by.set(id, e); }
         if(!e.g && gloss(w)) e.g = gloss(w);
         for(const u of w.uses) if(!e.uses.some(x => x.s === u.s)) e.uses.push(u);
-        if(!e.topics.includes(t)) e.topics.push(t);
+        if(!e.topics.includes(t)){
+          e.topics.push(t);
+          if(!BYTOPIC.has(t.key)) BYTOPIC.set(t.key, []);
+          BYTOPIC.get(t.key).push(e);
+        }
       }
     }
     WORDS = [...by.values()];
@@ -125,7 +130,7 @@
     if(sc === 'new') return W.filter(w => isNew(w.id));
     if(sc.startsWith('c:')) return W.filter(w => w.topics.some(t => mainCat(t) === sc.slice(2)));
     if(sc.startsWith('s:')) return W.filter(w => w.topics.some(t => String(t.season) === sc.slice(2)));
-    if(sc.startsWith('t:')) return W.filter(w => w.topics.some(t => t.key === sc.slice(2)));
+    if(sc.startsWith('t:')) return BYTOPIC.get(sc.slice(2)) || [];
     return W;
   }
   function scopeOptions(){
@@ -135,11 +140,78 @@
     let h = opt('due', '今日複習') + opt('all', '全部單字') + opt('fav', '★ 我的收藏') + opt('weak', '不熟的字') + opt('new', '還沒練習過的字');
     if(window.CATS?.cats?.length) h += `<optgroup label="依主題分類">${CATS.cats.map(([id, name]) => opt('c:'+id, name)).join('')}</optgroup>`;
     h += `<optgroup label="依季別">${Object.keys(D.seasons).map(s => opt('s:'+s, D.seasons[s][0])).join('')}</optgroup>`;
-    if(scope.startsWith('t:')){
-      const t = D.topics.find(x => x.key === scope.slice(2));
-      if(t) h += `<optgroup label="單一主題">${opt(scope, t.title)}</optgroup>`;
+    // 單一主題：依季別分組，新的在前
+    for(const s of Object.keys(D.seasons).sort((a, b) => b - a)){
+      const ts = vocabTopics().filter(t => String(t.season) === s);
+      if(ts.length) h += `<optgroup label="${esc(D.seasons[s][0])}的主題">${ts.map(t => opt('t:'+t.key, t.title)).join('')}</optgroup>`;
     }
     return h;
+  }
+
+  /* ---------- 依主題練習 ---------- */
+  const topicDate = t => t.dates[t.dates.length - 1] || '';
+  // 有單字的主題，最近上的課在前
+  const vocabTopics = () => { words(); return window.DATA.topics.filter(t => BYTOPIC.get(t.key)?.length).sort((a, b) => topicDate(b).localeCompare(topicDate(a))); };
+  function topicStats(t){
+    const ws = BYTOPIC.get(t.key) || [];
+    return {n: ws.length, done: ws.filter(w => !isNew(w.id)).length, due: ws.filter(w => isDue(w.id)).length, weak: ws.filter(w => isWeak(w.id)).length,
+      known: ws.filter(w => (prog(w.id)?.box || 0) >= 3).length};
+  }
+  const statText = st => [`${st.n} 個字`, st.done ? `練過 ${st.done}` : '還沒練', st.due ? `<b class="due">到期 ${st.due}</b>` : '', st.weak ? `不熟 ${st.weak}` : ''].filter(Boolean).join(' · ');
+  let tpGroup = (() => { try { return localStorage.getItem('nicola-mode') === 'season' ? 'season' : 'cat'; } catch(e){ return 'cat'; } })();
+  let tpQuery = '';
+  function topicPicker(open){
+    const el = document.getElementById('vtp'); if(!el) return;
+    if(open === false){ el.hidden = true; return; }
+    el.hidden = false;
+    const D = window.DATA;
+    const btn = t => {
+      const st = topicStats(t);
+      return `<button type="button" class="vtp-t" data-tk="${t.key}" aria-current="${scope === 't:' + t.key}">
+        <span class="n">${esc(t.title)}</span><span class="z">${esc(t.zh)}</span>
+        <span class="m"><span class="sc s${t.season}"><b>S${t.season}</b> · ${topicDate(t) ? fmt(topicDate(t)) : '沒有日期'}</span></span>
+        <span class="m">${statText(st)}</span>
+        <span class="vtp-bar" title="練過 ${st.done} / ${st.n}，熟練 ${st.known}"><i style="width:${st.n ? st.done / st.n * 100 : 0}%"></i><i class="k" style="width:${st.n ? st.known / st.n * 100 : 0}%"></i></span></button>`;
+    };
+    const q = norm(tpQuery);
+    const all = vocabTopics().filter(t => !q || norm(t.title + ' ' + t.zh).includes(q));
+    let groups = [];
+    const hasCats = window.CATS?.cats?.length;
+    if(tpGroup === 'cat' && hasCats){
+      groups = CATS.cats.map(([id, name, en, h]) => ({attr: `class="vtp-g cc" style="--h:${h}"`, name, list: all.filter(t => mainCat(t) === id)}));
+    } else {
+      groups = Object.keys(D.seasons).sort((a, b) => b - a).map(s => ({attr: `class="vtp-g sc s${s}"`, name: D.seasons[s][0], list: all.filter(t => String(t.season) === s)}));
+    }
+    groups = groups.filter(g => g.list.length);
+    el.innerHTML = `<div class="vtp-h"><h2>選一個主題，只練這個主題的字</h2>
+        <input id="vtpq" class="search" type="search" placeholder="搜尋主題…" aria-label="搜尋主題" value="${esc(tpQuery)}">
+        ${hasCats ? `<div class="modes vtp-mode" role="tablist" aria-label="分組方式"><button type="button" class="mode" role="tab" data-g="cat" aria-selected="${tpGroup === 'cat'}">依主題分類</button><button type="button" class="mode" role="tab" data-g="season" aria-selected="${tpGroup === 'season'}">依季別</button></div>` : ''}
+        <button type="button" class="vbtn vtp-x" id="vtpclose" aria-label="關閉主題選單">收起</button></div>
+      <p class="note">每個主題下方的進度條：淺色是練過的字，深色是已經熟練（連續答對 3 次以上）的字。</p>
+      ${groups.length ? groups.map(g => `<section ${g.attr}><h3 class="vtp-gh">${esc(g.name)}<small>${g.list.length} 個主題</small></h3><div class="vtp-list">${g.list.map(btn).join('')}</div></section>`).join('') : '<p class="empty">找不到符合的主題。</p>'}`;
+    el.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => pickTopic(b.dataset.tk));
+    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { tpGroup = b.dataset.g; topicPicker(); });
+    document.getElementById('vtpclose').onclick = () => topicPicker(false);
+    const qi = document.getElementById('vtpq');
+    let tm; qi.oninput = e => { clearTimeout(tm); tm = setTimeout(() => { tpQuery = e.target.value; topicPicker(); const n = document.getElementById('vtpq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 150); };
+  }
+  function pickTopic(key){
+    const h = `vocab-${cur.mode}~t:${key}`;
+    if(location.hash.slice(1) === h){ scope = 't:' + key; store.set(LS_SCOPE, scope); renderVocab(cur.mode); }
+    else location.hash = h;
+  }
+  /* 正在練某個主題時，在練習區上方顯示主題資訊 */
+  function topicBanner(){
+    const el = document.getElementById('vtcur'); if(!el) return;
+    const t = scope.startsWith('t:') && window.DATA.topics.find(x => x.key === scope.slice(2));
+    if(!t){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.className = `vtcur sc s${t.season}`;
+    el.innerHTML = `<div class="vtc-t"><span class="l">正在練習的主題</span><span class="n">${esc(t.title)}</span><span class="z">${esc(t.zh)} · S${t.season} · ${topicDate(t) ? fmt(topicDate(t)) : '沒有日期'}</span></div>
+      <div class="vtc-s">${statText(topicStats(t))}</div>
+      <div class="vtc-a"><a class="vbtn" href="#t-${t.key}">看課堂筆記</a><button type="button" class="vbtn" id="vtcswap">換主題</button><button type="button" class="vbtn" id="vtcexit">回到今日複習</button></div>`;
+    document.getElementById('vtcswap').onclick = () => { tpQuery = ''; topicPicker(); document.getElementById('vtp').scrollIntoView({block: 'start', behavior: 'smooth'}); };
+    document.getElementById('vtcexit').onclick = () => { scope = 'due'; store.set(LS_SCOPE, scope); updateCounts(); body(); };
   }
 
   const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -195,12 +267,14 @@
     root.innerHTML = `<header class="hero cc vhero" style="--h:45"><div class="eyebrow">Vocabulary practice · 課堂與 Heptabase 單字卡</div><h1 class="t">單字練習</h1>
       <p class="zhname">答對的字會隔越來越久才再出現，答錯的明天再練。每天先做「今日複習」。</p>
       <div class="facts" id="vcounts"></div>
-      <p class="vgo-row"><button type="button" class="vbtn ok" id="vstart"></button></p></header>
+      <p class="vgo-row"><button type="button" class="vbtn ok" id="vstart"></button><button type="button" class="vbtn" id="vtopics">依主題練習</button></p></header>
+      <div class="vtp" id="vtp" hidden></div>
       <div class="vbar">
         <div class="ptabs" role="tablist">${MODES.map(m => `<button class="ptab" style="--k:${m.k}" role="tab" data-vm="${m.id}" aria-selected="${m.id === mode}"><i></i>${m.label}</button>`).join('')}</div>
         <div class="vsels"><label class="vscope">範圍 <select id="vscope"></select></label>
         <label class="vscope"${mode === 'list' ? ' hidden' : ''}>每輪 <select id="vsize">${[10, 20, 30, 0].map(n => `<option value="${n}"${n === size ? ' selected' : ''}>${n ? n + ' 個' : '全部'}</option>`).join('')}</select></label></div>
       </div>
+      <div class="vtcur" id="vtcur" hidden></div>
       <div class="pane" id="vbody"></div>
       <details class="item vbackup"><summary>備份收藏與練習紀錄</summary><div class="md">
         <p>收藏和練習紀錄只存在這個瀏覽器裡。換電腦、換瀏覽器或清除網站資料前，先匯出備份；到新的地方再匯入。</p>
@@ -212,6 +286,7 @@
       scope = 'due'; store.set(LS_SCOPE, scope);
       if(cur.mode === 'cards') renderVocab('cards'); else location.hash = 'vocab-cards';
     };
+    document.getElementById('vtopics').onclick = () => { const p = document.getElementById('vtp'); if(p.hidden){ tpQuery = ''; topicPicker(); } else topicPicker(false); };
     document.getElementById('vscope').onchange = e => { scope = e.target.value; store.set(LS_SCOPE, scope); body(); };
     document.getElementById('vsize').onchange = e => { size = +e.target.value; store.set(LS_SIZE, size); updateCounts(); body(); };
     document.getElementById('vexport').onclick = exportData;
@@ -221,6 +296,8 @@
 
   function body(){
     session = null;
+    topicBanner();
+    if(!document.getElementById('vtp')?.hidden) topicPicker();
     const el = document.getElementById('vbody');
     ({list: listView, cards: cardsView, cloze: clozeView, quiz: quizView})[cur.mode](el);
   }
@@ -401,7 +478,9 @@
     el.innerHTML = `<div class="vsum"><h2>這一輪完成了</h2><div class="vstat"><div><strong>${s.first.size}</strong>個字</div><div><strong>${ok}</strong>第一次就${okL}</div><div><strong>${bad}</strong>${badL}</div></div>
       <p class="vnext">下次複習：${order.map(k => `<span>${esc(k)} <b>${when[k]}</b> 個</span>`).join('')}</p>
       ${left ? `<p class="note">今日複習還有 ${left} 個字。</p>` : scope === 'due' ? '<p class="note">今天的複習都完成了。</p>' : ''}
-      <div class="vact">${left ? `<button type="button" class="vbtn ok" id="sdue">繼續今日複習</button>` : ''}<button type="button" class="vbtn" id="sagain">同一個範圍再練一輪</button></div></div>`;
+      <div class="vact">${left ? `<button type="button" class="vbtn ok" id="sdue">繼續今日複習</button>` : ''}<button type="button" class="vbtn" id="sagain">同一個範圍再練一輪</button>${scope.startsWith('t:') ? '<button type="button" class="vbtn" id="stopic">換一個主題</button>' : ''}</div></div>`;
+    topicBanner();
+    document.getElementById('stopic')?.addEventListener('click', () => { tpQuery = ''; topicPicker(); document.getElementById('vtp').scrollIntoView({block: 'start', behavior: 'smooth'}); });
     if(left) document.getElementById('sdue').onclick = () => { scope = 'due'; store.set(LS_SCOPE, scope); updateCounts(); body(); };
     document.getElementById('sagain').onclick = again;
     s.keys = null;
